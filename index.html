@@ -1152,14 +1152,13 @@ function TopMarkets({game}) {
               </table>
             ) : (
               <table className="glt">
-                <thead><tr><th>Year</th><th>Round</th><th>Opponent</th><th>Tries</th><th>Venue</th></tr></thead>
+                <thead><tr><th>Date</th><th>Opponent</th><th>Tries</th><th>Venue</th></tr></thead>
                 <tbody>
                   {selectedData.games.slice(0, 10).map((gm, i) => {
                     const isHighlight = i < selectedData.streakLen && gm.t > 0;
                     const hlStyle = isHighlight ? {color:'#00ffaa',fontWeight:800} : {};
                     return (
                       <tr key={i} style={isHighlight ? {background:'rgba(0,255,170,0.08)'} : {}}>
-                        <td style={hlStyle}>{gm.s}</td>
                         <td style={hlStyle}>{gm.dt}</td>
                         <td style={hlStyle}>{gm.o}</td>
                         <td>{gm.t > 0 ? <span className="th" style={hlStyle}>{gm.t}</span> : <span style={{color:'var(--t3)'}}>0</span>}</td>
